@@ -24,8 +24,8 @@ const say = (f, msg) => { problems++; console.log(`✗ ${f}: ${msg}`); };
 
 for (const f of files) {
   const html = readFileSync(f, "utf8");
-  if (!PERSIAN.test(html)) continue;
-  const text = html.replace(/<style[\s\S]*?<\/style>/g, "");
+  const text = html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<title[\s\S]*?<\/title>/g, "").replace(/<!--[\s\S]*?-->/g, "");
+  if (!PERSIAN.test(text)) continue;
 
   const d = text.match(DIACRITIC);
   if (d) say(f, `${d.length} diacritic mark(s) on screen (remove: they belong only in the voice script)`);
