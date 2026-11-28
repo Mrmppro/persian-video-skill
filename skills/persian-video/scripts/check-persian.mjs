@@ -47,7 +47,7 @@ for (const f of files) {
 
 for (const fam of families) {
   if (!fam || ["inherit", "initial", "serif", "sans-serif", "monospace", "system-ui"].includes(fam) || fam.startsWith("var(")) continue;
-  if (!faces.has(fam)) say(root, `font "${fam}" is used but no @font-face loads it (the renderer may not find it; letters can come apart)`);
+  if (!faces.has(fam)) say(root, `font "${fam}" is used but no @font-face loads it (the renderer may not find it and will use another font)`);
 }
 if (!files.length) console.log("no HTML files found");
 else if (!problems) console.log(`✓ ${files.length} file(s): Persian text looks right`);

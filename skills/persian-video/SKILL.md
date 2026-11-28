@@ -59,7 +59,7 @@ Full detail and the reasons: `references/persian-text.md`. In short:
 
 1. Every Persian element: `lang="fa" dir="rtl"`.
 2. The font file is **inside the project** with an `@font-face` rule (`fonts/Vazirmatn-Variable.woff2` ships with this
-   skill). A system font name that the renderer cannot find renders letters apart.
+   skill). A font the renderer cannot load is silently replaced by another, so the video's look changes from one computer to the next.
 3. `letter-spacing: 0` on Persian. Any spacing breaks the joins.
 4. **No diacritics on screen** (fatha, kasra, damma, tanvin, sukun, shadda, the small hamza of «ـهٔ»): strip them,
    even if the script has them. `scripts/check-persian.mjs` finds any left.
