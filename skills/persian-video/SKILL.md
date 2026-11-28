@@ -75,6 +75,11 @@ Full detail and the reasons: `references/persian-text.md`. In short:
   the frame, nothing under the captions.
 - **Never leave a preview or studio server running.** If you started one, stop it (`npx hyperframes preview --stop`).
 - Music is the owner's choice: use a track from `assets/`. If there is none, say so; do not sign up anywhere to get one.
+- Loudness: a voice file is often too quiet for YouTube. Measure it (`ffmpeg -af loudnorm=print_format=summary`) and bring the
+  finished video to about −14 LUFS; keep music 16–20 dB under the voice. Never overwrite the owner's original voice file.
+- Pictures in `assets/` (illustrations, photos, clips) are the scenes: use them in story order, frame them in the brand's
+  style, and move them slowly (push-in, pan). Do not draw a character in code when a picture of it exists.
+- 9:16 Shorts: 1080×1920, captions above the bottom 20 %, nothing important in the right edge where the app's buttons sit.
 - Report: the file, its length, every decision made without asking, and what you could not judge (you see frames,
   not motion, and you cannot hear).
 
@@ -84,5 +89,11 @@ The first cut is almost never the final one. Ask for notes **against a time** (�
 feelings. Then:
 
 1. Fix only what the note names; change nothing else. Because everything is code, only those shots change.
-2. Save each note as a dated rule in `RULES.md` (format in `references/notes-to-rules.md`), so the same mistake is
-   never made twice, in this video or the next.
+2. Save each note as a dated rule in `RULES.md` (template `templates/RULES.md`, format in `references/notes-to-rules.md`),
+   so the same mistake is never made twice, in this video or the next.
+
+## Examples
+
+`examples/shahnameh/` is a real, tested job: a 30-second Shahnameh story (Rostam and Sohrab) with its brand file, script and the
+exact one-shot prompt. Antigravity and Claude Code both turned it into a correct Persian video in about 15–20 minutes.
+`examples/dark-tech-brand.md` is a second brand file, for a dark tech channel.
